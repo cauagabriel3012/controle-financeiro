@@ -1,4 +1,4 @@
-\# Controle Financeiro
+# Controle Financeiro
 
 
 
@@ -6,7 +6,7 @@ Sistema para registrar receitas e despesas, organizar por categoria e acompanhar
 
 
 
-\## Status
+## Status
 
 Em desenvolvimento.
 
