@@ -1,5 +1,6 @@
 const formulario = document.querySelector('#form-lancamento');
 const lancamentos = [];
+const filtroMes = document.querySelector('#filtro-mes')
 
 const lista = document.querySelector('#lista-lancamentos');
 
@@ -29,12 +30,19 @@ function formatarData(data){
 function mostrarLancamentos() {
     lista.innerHTML = '';
 
-    lancamentos.forEach((lancamento) => {
+    const filtrados = lancamentos.filter((lancamento) => 
+    lancamento.data.startsWith(filtroMes.value)
+
+);
+
+    filtrados.forEach((lancamento) => {
         const item = document.createElement('li');
         item.textContent = `${formatarData(lancamento.data)} - ${lancamento.descricao}: ${moeda.format(lancamento.valor)}`;
         lista.appendChild(item);
     });
 }
+
+filtroMes.addEventListener('change', mostrarLancamentos);
 
 const categorias = {
     receita: [['salario', 'Salário'], ['renda-extra', 'Renda extra'], ['investimentos', 'Investimentos'], ['outros', 'Outros']],
