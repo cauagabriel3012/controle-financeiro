@@ -1,5 +1,80 @@
 const formulario = document.querySelector('#form-lancamento');
 const lancamentos = [];
+const filtroMes = document.querySelector('#filtro-mes')
+
+const lista = document.querySelector('#lista-lancamentos');
+
+const moeda = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+});
+
+const saldoElemento = document.querySelector('#saldo');
+
+function mostrarSaldo() {
+    const saldo = lancamentos.reduce((total, lancamento) => {
+        if (lancamento.tipo === 'receita') {
+            return total + lancamento.valor;
+        }
+        return total - lancamento.valor;
+    }, 0);
+
+    saldoElemento.textContent = moeda.format(saldo);
+}
+
+function formatarData(data) {
+    const [ano, mes, dia] = data.split('-');
+    return `${dia}/${mes}/${ano}`;
+}
+
+function excluirLancamento(lancamento) {
+    const indice = lancamentos.indexOf(lancamento);
+    lancamentos.splice(indice, 1);
+    mostrarLancamentos();
+    mostrarSaldo();
+}
+function mostrarLancamentos() {
+    lista.innerHTML = '';
+
+    const filtrados = lancamentos.filter((lancamento) =>
+        lancamento.data.startsWith(filtroMes.value)
+
+    );
+
+    filtrados.forEach((lancamento) => {
+
+        const item = document.createElement('li');
+        item.textContent = `${formatarData(lancamento.data)} - ${lancamento.descricao}: ${moeda.format(lancamento.valor)}`;
+
+        const botao = document.createElement('button');
+        
+        botao.textContent = 'Excluir';
+        botao.addEventListener('click', () => excluirLancamento(lancamento));
+        item.appendChild(botao);
+        lista.appendChild(item);
+    });
+}
+
+filtroMes.addEventListener('change', mostrarLancamentos);
+
+const categorias = {
+    receita: [['salario', 'Salário'], ['renda-extra', 'Renda extra'], ['investimentos', 'Investimentos'], ['outros', 'Outros']],
+    despesa: [['alimentacao', 'Alimentação'], ['transporte', 'Transporte'], ['contas', 'Contas'], ['outros', 'Outros']],
+};
+
+const tipoSelect = document.querySelector('#tipo');
+const categoriaSelect = document.querySelector('#categoria');
+
+function atualizarCategorias() {
+    categoriaSelect.innerHTML = '<option value="">Selecione</option>';
+    const opcoes = categorias[tipoSelect.value] || [];
+
+    opcoes.forEach(([valor, texto]) => {
+        categoriaSelect.add(new Option(texto, valor));
+    });
+}
+
+tipoSelect.addEventListener('change', atualizarCategorias);
 
 formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
@@ -15,6 +90,8 @@ formulario.addEventListener('submit', (evento) => {
     };
 
     lancamentos.push(lancamento);
-    console.log(lancamentos);
+    mostrarLancamentos();
+    mostrarSaldo();
     formulario.reset();
+    atualizarCategorias();
 });

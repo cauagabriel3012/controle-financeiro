@@ -39,9 +39,6 @@
             <label for="categoria">Categoria</label>
             <select id="categoria" required>
                 <option value="">Selecione</option>
-                <option value="alimentacao">Alimentação</option>
-                <option value="transporte">Transporte</option>
-                <option value="salario">Salário</option>
             </select>
 
             <label for="prioridade">Prioridade</label>
@@ -53,6 +50,11 @@
 
             <button type="submit">Salvar</button>
         </form>
+        <p>Saldo: <strong id="saldo">R$ 0,00</strong></p>
+        <h2>Lançamentos</h2>
+        <label for="filtro-mes">Filtrar por mês</label>
+        <input type="month" id="filtro-mes">
+        <ul id="lista-lancamentos"></ul>
     </main>
     <script src="script.js"></script>
 </body>
