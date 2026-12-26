@@ -3,12 +3,22 @@ const lancamentos = [];
 
 const lista = document.querySelector('#lista-lancamentos');
 
+const moeda = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL', 
+});
+
+function formatarData(data){
+    const [ano, mes, dia] = data.split('-');
+    return `${dia}/${mes}/${ano}`;
+}
+
 function mostrarLancamentos() {
     lista.innerHTML = '';
 
     lancamentos.forEach((lancamento) => {
         const item = document.createElement('li');
-        item.textContent = `${lancamento.data} - ${lancamento.descricao}: R$ ${lancamento.valor.toFixed(2)}`;
+        item.textContent = `${formatarData(lancamento.data)} - ${lancamento.descricao}: ${moeda.format(lancamento.valor)}`;
         lista.appendChild(item);
     });
 }
