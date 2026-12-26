@@ -11,6 +11,7 @@ Pessoas que querem organizar as finanças pessoais de forma simples, pelo celula
 - Lançamento de receitas e despesas.
 - Lista de lançamentos com filtro por mês.
 - Saldo e resumo do mês por categoria.
+- Ordenação de despesas por prioridade.
 
 ## O que fica para depois?
 - Orçamentos e alertas.
