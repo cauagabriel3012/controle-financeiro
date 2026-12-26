@@ -6,7 +6,7 @@ const lista = document.querySelector('#lista-lancamentos');
 
 const moeda = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
-    currency: 'BRL', 
+    currency: 'BRL',
 });
 
 const saldoElemento = document.querySelector('#saldo');
@@ -22,22 +22,35 @@ function mostrarSaldo() {
     saldoElemento.textContent = moeda.format(saldo);
 }
 
-function formatarData(data){
+function formatarData(data) {
     const [ano, mes, dia] = data.split('-');
     return `${dia}/${mes}/${ano}`;
 }
 
+function excluirLancamento(lancamento) {
+    const indice = lancamentos.indexOf(lancamento);
+    lancamentos.splice(indice, 1);
+    mostrarLancamentos();
+    mostrarSaldo();
+}
 function mostrarLancamentos() {
     lista.innerHTML = '';
 
-    const filtrados = lancamentos.filter((lancamento) => 
-    lancamento.data.startsWith(filtroMes.value)
+    const filtrados = lancamentos.filter((lancamento) =>
+        lancamento.data.startsWith(filtroMes.value)
 
-);
+    );
 
     filtrados.forEach((lancamento) => {
+
         const item = document.createElement('li');
         item.textContent = `${formatarData(lancamento.data)} - ${lancamento.descricao}: ${moeda.format(lancamento.valor)}`;
+
+        const botao = document.createElement('button');
+        
+        botao.textContent = 'Excluir';
+        botao.addEventListener('click', () => excluirLancamento(lancamento));
+        item.appendChild(botao);
         lista.appendChild(item);
     });
 }
@@ -46,7 +59,7 @@ filtroMes.addEventListener('change', mostrarLancamentos);
 
 const categorias = {
     receita: [['salario', 'Salário'], ['renda-extra', 'Renda extra'], ['investimentos', 'Investimentos'], ['outros', 'Outros']],
-    despesa:  [['alimentacao', 'Alimentação'], ['transporte', 'Transporte'], ['contas', 'Contas'], ['outros', 'Outros']],
+    despesa: [['alimentacao', 'Alimentação'], ['transporte', 'Transporte'], ['contas', 'Contas'], ['outros', 'Outros']],
 };
 
 const tipoSelect = document.querySelector('#tipo');
