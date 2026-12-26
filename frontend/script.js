@@ -8,6 +8,19 @@ const moeda = new Intl.NumberFormat('pt-BR', {
     currency: 'BRL', 
 });
 
+const saldoElemento = document.querySelector('#saldo');
+
+function mostrarSaldo() {
+    const saldo = lancamentos.reduce((total, lancamento) => {
+        if (lancamento.tipo === 'receita') {
+            return total + lancamento.valor;
+        }
+        return total - lancamento.valor;
+    }, 0);
+
+    saldoElemento.textContent = moeda.format(saldo);
+}
+
 function formatarData(data){
     const [ano, mes, dia] = data.split('-');
     return `${dia}/${mes}/${ano}`;
@@ -38,5 +51,6 @@ formulario.addEventListener('submit', (evento) => {
 
     lancamentos.push(lancamento);
     mostrarLancamentos();
+    mostrarSaldo();
     formulario.reset();
 });
