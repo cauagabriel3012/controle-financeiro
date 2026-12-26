@@ -11,6 +11,15 @@ const moeda = new Intl.NumberFormat('pt-BR', {
 
 const saldoElemento = document.querySelector('#saldo');
 
+const ordenarCheck = document.querySelector('#ordenar-prioridade');
+const pesos = {alta: 1, media: 2, baixa: 3};
+
+function peso(lancamento) {
+    return lancamento.tipo === 'despesa' ? pesos[lancamento.prioridade] : 4;
+}
+
+ordenarCheck.addEventListener('change', mostrarLancamentos);
+
 function mostrarSaldo() {
     const saldo = lancamentos.reduce((total, lancamento) => {
         if (lancamento.tipo === 'receita') {
@@ -40,6 +49,10 @@ function mostrarLancamentos() {
         lancamento.data.startsWith(filtroMes.value)
 
     );
+
+    if (ordenarCheck.checked) {
+        filtrados.sort((a,b) => peso(a) - peso(b));
+    }
 
     filtrados.forEach((lancamento) => {
 

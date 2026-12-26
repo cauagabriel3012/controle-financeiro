@@ -50,10 +50,19 @@
 
             <button type="submit">Salvar</button>
         </form>
+
         <p>Saldo: <strong id="saldo">R$ 0,00</strong></p>
+
         <h2>Lançamentos</h2>
+
         <label for="filtro-mes">Filtrar por mês</label>
         <input type="month" id="filtro-mes">
+
+        <label>
+        <input type="checkbox" id="ordenar-prioridade">
+             Ordenar por prioridade
+        </label>
+
         <ul id="lista-lancamentos"></ul>
     </main>
     <script src="script.js"></script>
