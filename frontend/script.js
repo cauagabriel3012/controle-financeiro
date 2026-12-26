@@ -36,6 +36,25 @@ function mostrarLancamentos() {
     });
 }
 
+const categorias = {
+    receita: [['salario', 'Salário'], ['renda-extra', 'Renda extra'], ['investimentos', 'Investimentos'], ['outros', 'Outros']],
+    despesa:  [['alimentacao', 'Alimentação'], ['transporte', 'Transporte'], ['contas', 'Contas'], ['outros', 'Outros']],
+};
+
+const tipoSelect = document.querySelector('#tipo');
+const categoriaSelect = document.querySelector('#categoria');
+
+function atualizarCategorias() {
+    categoriaSelect.innerHTML = '<option value="">Selecione</option>';
+    const opcoes = categorias[tipoSelect.value] || [];
+
+    opcoes.forEach(([valor, texto]) => {
+        categoriaSelect.add(new Option(texto, valor));
+    });
+}
+
+tipoSelect.addEventListener('change', atualizarCategorias);
+
 formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
 
@@ -53,4 +72,5 @@ formulario.addEventListener('submit', (evento) => {
     mostrarLancamentos();
     mostrarSaldo();
     formulario.reset();
+    atualizarCategorias();
 });
