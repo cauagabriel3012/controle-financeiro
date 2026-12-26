@@ -1,6 +1,18 @@
 const formulario = document.querySelector('#form-lancamento');
 const lancamentos = [];
 
+const lista = document.querySelector('#lista-lancamentos');
+
+function mostrarLancamentos() {
+    lista.innerHTML = '';
+
+    lancamentos.forEach((lancamento) => {
+        const item = document.createElement('li');
+        item.textContent = `${lancamento.data} - ${lancamento.descricao}: R$ ${lancamento.valor.toFixed(2)}`;
+        lista.appendChild(item);
+    });
+}
+
 formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
 
@@ -15,6 +27,6 @@ formulario.addEventListener('submit', (evento) => {
     };
 
     lancamentos.push(lancamento);
-    console.log(lancamentos);
+    mostrarLancamentos();
     formulario.reset();
 });
