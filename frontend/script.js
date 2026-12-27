@@ -42,6 +42,28 @@ function excluirLancamento(lancamento) {
     mostrarLancamentos();
     mostrarSaldo();
 }
+
+const resumo = document.querySelector('#resumo-categorias');
+
+function mostrarResumo(itens) {
+    const totais = {};
+
+    itens 
+        .filter((item) => item.tipo === 'despesa')
+        .forEach((item) => {
+            totais[item.categoria] = (totais[item.categoria] || 0) + item.valor;
+        });
+
+    resumo.innerHTML = '';
+
+    Object.entries(totais).forEach(([categoria, total]) => {
+        const nome = categorias.despesa.find(([valor]) => valor === categoria)[1];
+        const linha = document.createElement('li');
+        linha.textContent = `${nome}: ${moeda.format(total)}`;
+        resumo.appendChild(linha);
+    })
+}
+
 function mostrarLancamentos() {
     lista.innerHTML = '';
 
@@ -66,6 +88,8 @@ function mostrarLancamentos() {
         item.appendChild(botao);
         lista.appendChild(item);
     });
+
+    mostrarResumo(filtrados);
 }
 
 filtroMes.addEventListener('change', mostrarLancamentos);
