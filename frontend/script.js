@@ -1,5 +1,6 @@
 const formulario = document.querySelector('#form-lancamento');
 const lancamentos = [];
+let emEdicao = null;
 const filtroMes = document.querySelector('#filtro-mes')
 
 const lista = document.querySelector('#lista-lancamentos');
@@ -64,6 +65,19 @@ function mostrarResumo(itens) {
     })
 }
 
+function editarLancamento(lancamento) {
+    emEdicao = lancamento;
+
+    document.querySelector('#descricao').value = lancamento.descricao;
+    document.querySelector('#valor').value = lancamento.valor;
+    document.querySelector('#data').value = lancamento.data;
+    document.querySelector('#tipo').value = lancamento.tipo;
+    atualizarCategorias();
+    document.querySelector('#categoria').value = lancamento.categoria;
+    document.querySelector('#conta').value = lancamento.conta;
+    document.querySelector('#prioridade').value = lancamento.prioridade;
+}
+
 function mostrarLancamentos() {
     lista.innerHTML = '';
 
@@ -81,8 +95,12 @@ function mostrarLancamentos() {
         const item = document.createElement('li');
         item.textContent = `${formatarData(lancamento.data)} - ${lancamento.descricao}: ${moeda.format(lancamento.valor)}`;
 
-        const botao = document.createElement('button');
+        const botaoEditar = document.createElement('button');
+        botaoEditar.textContent = 'Editar';
+        botaoEditar.addEventListener('click', () => editarLancamento(lancamento));
+        item.appendChild(botaoEditar);
         
+        const botao = document.createElement('button');
         botao.textContent = 'Excluir';
         botao.addEventListener('click', () => excluirLancamento(lancamento));
         item.appendChild(botao);
@@ -126,7 +144,12 @@ formulario.addEventListener('submit', (evento) => {
         prioridade: document.querySelector('#prioridade').value,
     };
 
-    lancamentos.push(lancamento);
+    if (emEdicao) {
+        Object.assign(emEdicao, lancamento);
+        emEdicao = null;
+    } else {
+        lancamentos.push(lancamento);
+    }
     mostrarLancamentos();
     mostrarSaldo();
     formulario.reset();
